@@ -93,6 +93,7 @@ public final class ModItems {
     public static final RegistryObject<Item> ingot_advanced_alloy = item("ingot_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
     public static final RegistryObject<Item> plate_advanced_alloy = item("plate_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
     public static final RegistryObject<Item> powder_advanced_alloy = item("powder_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> wire_dense_advancedalloy = item("wire_dense_advancedalloy", HbmTab.MATERIALS).transform(Presets.sprite());
     public static final RegistryObject<Item> wire_advancedalloy = item("wire_advancedalloy", HbmTab.MATERIALS).transform(Presets.sprite());
     public static final RegistryObject<Item> coil_advanced_alloy = item("coil_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
     public static final RegistryObject<Item> coil_advanced_torus = item("coil_advanced_torus", HbmTab.MATERIALS).transform(Presets.sprite());

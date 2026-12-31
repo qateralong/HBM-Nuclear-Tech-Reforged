@@ -1,11 +1,11 @@
-# HBM’s Nuclear Tech: Reforged · v0.0.3
+# HBM’s Nuclear Tech: Reforged · v0.0.4
 
 ## Установка
 
 Используйте Java 21, Minecraft 1.21.1 и NeoForge 21.1.248. В папку `mods` клиента и сервера положите два файла.
 
 - [Golem Core для NeoForge 1.21.1](https://github.com/Warfactory-Official/Golem-Core/releases/download/v1.0.9/golemcore-neoforge-1.0.9%2B1.21.1.jar) версии 1.0.9, без суффикса `-dev`.
-- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.0.3).
+- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.0.4).
 
 Порт и Continuum используют один идентификатор `hbm`. В одном профиле оставьте только один из них. Для проверки создайте новый мир. Перенос сохранений из 1.12.2 не реализован.
 
@@ -15,7 +15,7 @@
 
 ```bash
 git clone --depth 1 --branch v1.0.9 https://github.com/Warfactory-Official/Golem-Core.git
-git clone --depth 1 --branch v0.0.3 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
+git clone --depth 1 --branch v0.0.4 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
 cd HBM-Nuclear-Tech-Reforged
 bash build-1.21.1.sh
 ```
@@ -48,3 +48,7 @@ bash build-1.21.1.sh
 В `DiFurnaceTable` четыре сочетания слитков и порошков из Extended сведены в один рецепт с двумя альтернативами для каждого входа. Для сборочной машины сохранены выход в две пластины из трёх слитков и время в 30 тиков. Расход энергии принят таким же, как у других рецептов пластин в Continuum. На верстаке для кольцевых катушек доступны оба варианта центральной пластины.
 
 Тест `reforged_advanced_alloy` проверяет четыре варианта входа доменной печи, отклонение стальной пластины, оба штампа пресса, выход сборочной машины и переработку в измельчителе.
+
+## v0.0.4
+
+В v0.0.4 добавлены `hbm:block_advanced_alloy` и `hbm:wire_dense_advancedalloy`. Рецепт сварки повторяет параметры Extended Edition (100 тиков при 10 000 HE/тик). Рецепт катушки выдаёт существующий блок `hbm:hadron_coil_alloy`.

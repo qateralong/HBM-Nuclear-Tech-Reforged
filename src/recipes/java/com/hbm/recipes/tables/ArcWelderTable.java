@@ -60,6 +60,9 @@ public final class ArcWelderTable extends RecipeSource<Row> {
         add(new ArcWelderRecipe(autogen(MaterialShapes.DENSEWIRE, Mats.MAT_GOLD), 100, 10_000L,
                 GOLD.wire().count(8)));
 
+        add(new ArcWelderRecipe(new ItemStack(ModItems.wire_dense_advancedalloy.get()), 100, 10_000L,
+                new ComparableStack(ModItems.wire_advancedalloy.get(), 8)));
+
         //earlygame welded parts
         add(new ArcWelderRecipe(autogen(MaterialShapes.WELDEDPLATE, Mats.MAT_IRON), 100, 100L,
                 IRON.plateCast().count(2)));

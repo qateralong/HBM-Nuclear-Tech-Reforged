@@ -153,6 +153,7 @@ public final class ModCraftingRecipes {
         compress(NS, "block_pu240", ItemIds.ingot_pu240, ItemIds.block_pu240);
         compress(NS, "block_pu_mix", ItemIds.ingot_pu_mix, ItemIds.block_pu_mix);
         compress(NS, "block_ra226", ItemIds.ingot_ra226, ItemIds.block_ra226);
+        compress(NS, "block_advanced_alloy", "hbm:ingot_advanced_alloy", "hbm:block_advanced_alloy");
         compress(NS, "block_red_copper", ItemIds.ingot_red_copper, ItemIds.block_red_copper);
         compress(NS, "block_red_phosphorus", ItemIds.powder_fire, ItemIds.block_red_phosphorus);
         compress(NS, "block_rubber", ItemIds.ingot_rubber, ItemIds.block_rubber);

@@ -1,4 +1,6 @@
 {
+  "item.hbm.wire_dense_advancedalloy": "Dense Superconductor",
+  "block.hbm.block_advanced_alloy": "Block of Advanced Alloy",
   "item.hbm.coil_advanced_torus": "Super Conducting Ring Coil",
   "item.hbm.coil_advanced_alloy": "Super Conducting Coil",
   "item.hbm.wire_advancedalloy": "Super Conductor",

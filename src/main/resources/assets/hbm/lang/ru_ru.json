@@ -1,4 +1,6 @@
 {
+  "item.hbm.wire_dense_advancedalloy": "Плотный сверхпроводник",
+  "block.hbm.block_advanced_alloy": "Блок продвинутого сплава",
   "item.hbm.coil_advanced_torus": "Сверхпроводящая кольцевая катушка",
   "item.hbm.coil_advanced_alloy": "Сверхпроводящая катушка",
   "item.hbm.wire_advancedalloy": "Сверхпроводник",

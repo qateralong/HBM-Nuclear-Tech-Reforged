@@ -39,12 +39,19 @@ public final class ArcWelderGameTests {
 
     public static void feasibleCatalogueAndMatching(GameTestHelper helper) {
         ArcWelderRecipes.register();
+        var conductor = ModItems.wire_advancedalloy.get();
+        var dense = ArcWelderRecipes.getRecipe(new ItemStack(conductor, 8));
+        helper.assertTrue(dense != null && dense.output.is(ModItems.wire_dense_advancedalloy.get())
+                && dense.output.getCount() == 1 && dense.duration == 100 && dense.consumption == 10_000L,
+                "Incorrect dense superconductor weld");
+        helper.assertTrue(ArcWelderRecipes.getRecipe(new ItemStack(conductor, 7)) == null,
+                "Insufficient conductors for a dense wire");
         // 42 = the 1.7 ArcWelderRecipes catalogue (1.7 registerDefaults: 2 LDE, reflector, 3 dense wires,
         // 11 welded plates, 3 thrusters, 3 tanks, 18 missiles incl. missile_emp_strong, plus the motor). The 1.12.2
         // satellite welds are not in 1.7 (satellites assemble in the assembly machine). HDE is really the
         // Plasma Forge recipe plsm.hde, and the reflector weld is part of the 42.
-        helper.assertTrue(ArcWelderRecipes.recipes.size() == 42,
-                "Arc Welder must retain the 42 1.7 recipes, found " + ArcWelderRecipes.recipes.size());
+        helper.assertTrue(ArcWelderRecipes.recipes.size() == 43,
+                "Expected 42 baseline welds plus the Extended dense wire, found " + ArcWelderRecipes.recipes.size());
         helper.assertTrue(ArcWelderRecipes.recipes.stream().noneMatch(r -> r.output.is(ModIngredientItems.part(ItemEnums.EnumPartType.HDE))),
                 "HDE is a Plasma Forge recipe, not an Arc Welder one");
         helper.assertTrue(ArcWelderRecipes.recipes.stream().anyMatch(r -> r.output.is(ModItems.neutron_reflector.get())

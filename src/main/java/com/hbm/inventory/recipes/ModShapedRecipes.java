@@ -378,6 +378,8 @@ public final class ModShapedRecipes {
                 "E", TagIds.billets_cobalt, "C", ItemIds.steel_legs);
         shaped(NS, "cobalt_plate", ItemIds.cobalt_plate, rows(" E ", "ECE", " E "),
                 "E", TagIds.billets_cobalt, "C", ItemIds.steel_plate);
+        shaped(NS, "ingot_advanced_alloy_unpack", "hbm:ingot_advanced_alloy", 9, rows("#"), "#", "hbm:block_advanced_alloy");
+        shaped(NS, "hadron_coil_alloy_extended", "hbm:hadron_coil_alloy", rows("WW", "WW"), "W", "hbm:wire_dense_advancedalloy");
         shaped(NS, "coil_advanced_alloy", "hbm:coil_advanced_alloy", rows("WWW", "WIW", "WWW"),
                 "W", "hbm:wire_advancedalloy", "I", TagIds.ingots_iron);
         shaped(NS, "coil_advanced_torus", "hbm:coil_advanced_torus", 2, rows(" C ", "CPC", " C "),
