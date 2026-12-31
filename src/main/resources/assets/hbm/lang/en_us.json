@@ -1,4 +1,10 @@
 {
+  "item.hbm.coil_advanced_torus": "Super Conducting Ring Coil",
+  "item.hbm.coil_advanced_alloy": "Super Conducting Coil",
+  "item.hbm.wire_advancedalloy": "Super Conductor",
+  "item.hbm.powder_advanced_alloy": "Advanced Alloy Powder",
+  "item.hbm.plate_advanced_alloy": "Advanced Alloy Plate",
+  "item.hbm.ingot_advanced_alloy": "Advanced Alloy Ingot",
   "biome.hbm.crater": "Crater",
   "biome.hbm.crater_inner": "Inner Crater",
   "biome.hbm.crater_outer": "Outer Crater",

@@ -1,4 +1,10 @@
 {
+  "item.hbm.coil_advanced_torus": "Сверхпроводящая кольцевая катушка",
+  "item.hbm.coil_advanced_alloy": "Сверхпроводящая катушка",
+  "item.hbm.wire_advancedalloy": "Сверхпроводник",
+  "item.hbm.powder_advanced_alloy": "Порошок продвинутого сплава",
+  "item.hbm.plate_advanced_alloy": "Пластина продвинутого сплава",
+  "item.hbm.ingot_advanced_alloy": "Слиток продвинутого сплава",
   "biome.hbm.crater": "Кратер",
   "biome.hbm.crater_inner": "Внутренний кратер",
   "biome.hbm.crater_outer": "Внешний кратер",

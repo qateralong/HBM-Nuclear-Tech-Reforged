@@ -89,6 +89,14 @@ public final class ModItems {
     public static final RegistryObject<Item> stick_tnt = item("stick_tnt", HbmTab.WEAPONS).transform(Presets.sprite());
     public static final RegistryObject<Item> stick_semtex = item("stick_semtex", HbmTab.WEAPONS).transform(Presets.sprite());
     public static final RegistryObject<Item> stick_c4 = item("stick_c4", HbmTab.WEAPONS).transform(Presets.sprite());
+    // Extended Edition material chain. Keep the legacy wire model ID.
+    public static final RegistryObject<Item> ingot_advanced_alloy = item("ingot_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> plate_advanced_alloy = item("plate_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> powder_advanced_alloy = item("powder_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> wire_advancedalloy = item("wire_advancedalloy", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> coil_advanced_alloy = item("coil_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> coil_advanced_torus = item("coil_advanced_torus", HbmTab.MATERIALS).transform(Presets.sprite());
+
     public static final RegistryObject<Item> ingot_steel = item("ingot_steel", HbmTab.MATERIALS).transform(Presets.sprite());
     public static final RegistryObject<Item> ingot_titanium = item("ingot_titanium", HbmTab.MATERIALS).transform(Presets.sprite());
     public static final RegistryObject<Item> ingot_red_copper = item("ingot_red_copper", HbmTab.MATERIALS).transform(Presets.sprite());

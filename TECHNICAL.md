@@ -1,11 +1,11 @@
-# HBM’s Nuclear Tech: Reforged · v0.0.1
+# HBM’s Nuclear Tech: Reforged · v0.0.2
 
 ## Установка
 
 Используйте Java 21, Minecraft 1.21.1 и NeoForge 21.1.248. В папку `mods` клиента и сервера положите два файла.
 
 - [Golem Core для NeoForge 1.21.1](https://github.com/Warfactory-Official/Golem-Core/releases/download/v1.0.9/golemcore-neoforge-1.0.9%2B1.21.1.jar) версии 1.0.9, без суффикса `-dev`.
-- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.0.1).
+- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.0.2).
 
 Порт и Continuum используют один идентификатор `hbm`. В одном профиле оставьте только один из них. Для проверки создайте новый мир. Перенос сохранений из 1.12.2 не реализован.
 
@@ -15,7 +15,7 @@
 
 ```bash
 git clone --depth 1 --branch v1.0.9 https://github.com/Warfactory-Official/Golem-Core.git
-git clone --depth 1 --branch v0.0.1 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
+git clone --depth 1 --branch v0.0.2 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
 cd HBM-Nuclear-Tech-Reforged
 bash build-1.21.1.sh
 ```
@@ -29,3 +29,16 @@ bash build-1.21.1.sh
 - [Extended Edition 3.0.3](https://github.com/Alcatergit/Hbm-s-Nuclear-Tech-GIT/tree/cef4640216b362e3be67fa8be2e63a3cc6903729) от Alcater и участников проекта. Русские названия из `ru_ru.lang` сопоставлены с ключами `item.hbm.ingot_*` для BSCCO, C-4, ферроурана, огнеупорного кирпича, намагниченного вольфрама, осмиридия, кремния и звёздного металла.
 
 В v0.0.1 QaterAlong изменил метаданные мода, ссылки на проект, название артефакта и локализацию. Четыре музыкальные записи из Continuum не включены, соответствующие звуковые события оставлены пустыми.
+
+## Продвинутый сплав
+
+В v0.0.2 предметы зарегистрированы в пространстве имён `hbm` через `ModItems`. Провод, который в 1.12.2 был вариантом общего предмета, получил собственный идентификатор по имени старой модели. Для проверки в творческом режиме используйте следующие команды.
+
+```mcfunction
+/give @s hbm:ingot_advanced_alloy
+/give @s hbm:powder_advanced_alloy
+/give @s hbm:plate_advanced_alloy
+/give @s hbm:wire_advancedalloy
+/give @s hbm:coil_advanced_alloy
+/give @s hbm:coil_advanced_torus
+```
