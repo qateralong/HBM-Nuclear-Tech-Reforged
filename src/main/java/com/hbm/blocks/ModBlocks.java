@@ -164,6 +164,9 @@ public final class ModBlocks {
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
     public static final RegistryObject<Block> block_titanium = block("block_titanium", HbmTab.BLOCKS, p -> p.requiresCorrectToolForDrops().strength(5.0F, 30.0F).sound(SoundType.METAL))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
+    public static final RegistryObject<Block> block_radspice = block("block_radspice", HbmTab.BLOCKS,
+            p -> p.requiresCorrectToolForDrops().strength(5.0F, 10.0F).sound(SoundType.METAL))
+            .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
     public static final RegistryObject<Block> block_advanced_alloy = block("block_advanced_alloy", HbmTab.BLOCKS,
             p -> p.requiresCorrectToolForDrops().strength(5.0F, 10.0F).sound(SoundType.METAL))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);

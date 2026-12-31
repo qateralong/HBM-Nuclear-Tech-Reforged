@@ -78,6 +78,11 @@ public final class Hazard17GameTests {
 
     /** OreDictManager frames (every entry cloned by the shape multiplier) and HazardRegistry.registerItems. */
     public static void hazardRegistry17(GameTestHelper helper) {
+        expect(helper, "ingot_radspice", HazardRegistry.RADIATION, 20_000);
+        expect(helper, "block_radspice", HazardRegistry.RADIATION, 200_000);
+        expect(helper, "powder_radspice", HazardRegistry.HYDROACTIVE, 12);
+        expect(helper, "ingot_radspice", HazardRegistry.HOT, 15);
+        expect(helper, "ingot_radspice", HazardRegistry.BLINDING, 50);
         // shape scaling of secondary entries: Pu-238 nugget RAD 10*0.1, HOT 3*0.1
         expect(helper, "nugget_pu238", HazardRegistry.RADIATION, 1.0);
         expect(helper, "nugget_pu238", HazardRegistry.HOT, 0.3);

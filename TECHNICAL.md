@@ -1,11 +1,11 @@
-# HBM’s Nuclear Tech: Reforged · v0.0.5
+# HBM’s Nuclear Tech: Reforged · v0.1.0
 
 ## Установка
 
 Используйте Java 21, Minecraft 1.21.1 и NeoForge 21.1.248. В папку `mods` клиента и сервера положите два файла.
 
 - [Golem Core для NeoForge 1.21.1](https://github.com/Warfactory-Official/Golem-Core/releases/download/v1.0.9/golemcore-neoforge-1.0.9%2B1.21.1.jar) версии 1.0.9, без суффикса `-dev`.
-- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.0.5).
+- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.1.0).
 
 Порт и Continuum используют один идентификатор `hbm`. В одном профиле оставьте только один из них. Для проверки создайте новый мир. Перенос сохранений из 1.12.2 не реализован.
 
@@ -15,7 +15,7 @@
 
 ```bash
 git clone --depth 1 --branch v1.0.9 https://github.com/Warfactory-Official/Golem-Core.git
-git clone --depth 1 --branch v0.0.5 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
+git clone --depth 1 --branch v0.1.0 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
 cd HBM-Nuclear-Tech-Reforged
 bash build-1.21.1.sh
 ```
@@ -57,6 +57,14 @@ bash build-1.21.1.sh
 
 В v0.0.5 добавлены `hbm:blades_advanced_alloy` с прочностью 256, рецепт изготовления, ремонт и альтернативный рецепт `hbm:upgrade_shredder`. Старый рецепт с титановыми лезвиями сохранён. Лезвия используют механизм износа `ItemBlades` и занимают слоты 27 и 28 измельчителя.
 
+## v0.1.0
+
+Параметры 27 переносных батарей и ячеек взяты из `ModItems` Extended Edition 3.0.3. Используются `ItemBattery` и компонент `hbm:battery_charge` типа long. Рецепты перезаряжаемых батарей явно записывают нулевой заряд. Без компонента предмет считается заряженным, в том числе старые экземпляры `battery_spark` и `battery_trixite`. Оба предмета сохраняют прежние рецепты и получают дополнительные рецепты Extended.
+
+Переносные варианты `battery_lithium_portable` и `battery_schrabidium_portable` отделены от аккумуляторов для разъёма. Провода Extended заменены тонкими проводами соответствующего материала. Mingrade соответствует красной меди. При сборке ячеек заряд ингредиентов не переносится.
+
+Неовелин использует идентификаторы `radspice` из Extended. Для актиния-227 используется существующий `powder_actinium`. Реализованы радиация, нагрев, ослепление и реакция с водой. Токсичность и контактное загрязнение не перенесены. Паровые батареи и стационарный накопитель из неовелина пока не входят в сборку.
+
 ### Серверные тесты
 
 В каталоге проекта выполните команды ниже. Сценарий запускает тестовый мир в `versions/1.21.1-neoforge/runs/gametest` и пересоздаёт его при каждом запуске. Для генерации данных и серверных тестов клиентские ресурсы не нужны.
@@ -69,7 +77,7 @@ if [[ ! -e "$moddev/minecraft_assets.properties" ]]; then
 fi
 bash build-1.21.1.sh --no-parallel :1.21.1-neoforge:runGameTestServer \
     -x :1.21.1-neoforge:downloadAssets \
-    '-Pgametest.filter=.*(reforged_.*|difurnace_recipes|press_casing|recipe_generic_counts|assembly_factory_.*|chemical_factory_.*|arc_welder_.*|shredder_.*)'
+    '-Pgametest.filter=.*(reforged_.*|difurnace_recipes|press_casing|recipe_generic_counts|assembly_factory_.*|chemical_factory_.*|arc_welder_.*|shredder_.*|hooks_battery_socket_sc_discharge|gapsa_battery_sc|hazard_registry_17)'
 ```
 
 Тесты `reforged_alloy_storage`, `reforged_blade_cycle` и `reforged_shredder_upgrade` проверяют упаковку слитков и крафт катушки, последний цикл лезвий и повторный запуск после ремонта, а также оба рецепта улучшения.

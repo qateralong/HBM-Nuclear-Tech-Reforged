@@ -4,6 +4,8 @@ import java.util.function.UnaryOperator;
 import com.hbm.Constants;
 import com.hbm.blocks.ModBlocks;
 import com.hbm.creativetabs.HbmTab;
+import com.hbm.creativetabs.ModTabs;
+import com.hbm.items.machine.ItemBattery;
 import com.hbm.items.machine.ItemPACoil;
 import com.hbm.items.special.ItemCustomLore;
 import com.hbm.items.special.ItemNuclearWaste;
@@ -76,8 +78,46 @@ public final class ModItems {
     public static final RegistryObject<Item> part_carbon = item("part_carbon", HbmTab.CONTROL).transform(Presets.sprite());
     public static final RegistryObject<Item> part_copper = item("part_copper", HbmTab.CONTROL).transform(Presets.sprite());
     public static final RegistryObject<Item> part_plutonium = item("part_plutonium", HbmTab.CONTROL).transform(Presets.sprite());
-    public static final RegistryObject<Item> battery_trixite = item("battery_trixite", HbmTab.BOMBS, p -> p.stacksTo(1)).transform(Presets.sprite());
-    public static final RegistryObject<Item> battery_spark = item("battery_spark", HbmTab.BOMBS, p -> p.stacksTo(1)).transform(Presets.sprite());
+    private static RegistryObject<ItemBattery> portable(String id, long capacity, long input, long output) {
+        var handle = REG.<ItemBattery>item(id, p -> new ItemBattery(p, capacity, input, output),
+                p -> p.stacksTo(1)).tab(HbmTab.CONTROL).transform(Presets.sprite());
+        ModTabs.displayStacks(HbmTab.CONTROL, handle, () -> handle.get().creativeStacks());
+        return handle;
+    }
+
+    public static final RegistryObject<Item> powder_iron_tiny = item("powder_iron_tiny", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> ingot_radspice = item("ingot_radspice", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> nugget_radspice = item("nugget_radspice", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> powder_radspice = item("powder_radspice", HbmTab.MATERIALS).transform(Presets.sprite());
+    public static final RegistryObject<Item> powder_radspice_tiny = item("powder_radspice_tiny", HbmTab.MATERIALS).transform(Presets.sprite());
+
+    public static final RegistryObject<ItemBattery> battery_generic = portable("battery_generic", 5_000L, 100L, 100L);
+    public static final RegistryObject<ItemBattery> battery_red_cell = portable("battery_red_cell", 15_000L, 100L, 100L);
+    public static final RegistryObject<ItemBattery> battery_red_cell_6 = portable("battery_red_cell_6", 90_000L, 600L, 600L);
+    public static final RegistryObject<ItemBattery> battery_red_cell_24 = portable("battery_red_cell_24", 360_000L, 2_400L, 2_400L);
+    public static final RegistryObject<ItemBattery> battery_advanced = portable("battery_advanced", 20_000L, 500L, 500L);
+    public static final RegistryObject<ItemBattery> battery_advanced_cell = portable("battery_advanced_cell", 60_000L, 500L, 500L);
+    public static final RegistryObject<ItemBattery> battery_advanced_cell_4 = portable("battery_advanced_cell_4", 240_000L, 2_000L, 2_000L);
+    public static final RegistryObject<ItemBattery> battery_advanced_cell_12 = portable("battery_advanced_cell_12", 720_000L, 6_000L, 6_000L);
+    public static final RegistryObject<ItemBattery> battery_lithium_portable = portable("battery_lithium_portable", 250_000L, 2_000L, 2_000L);
+    public static final RegistryObject<ItemBattery> battery_lithium_cell = portable("battery_lithium_cell", 750_000L, 2_000L, 2_000L);
+    public static final RegistryObject<ItemBattery> battery_lithium_cell_3 = portable("battery_lithium_cell_3", 2_250_000L, 6_000L, 6_000L);
+    public static final RegistryObject<ItemBattery> battery_lithium_cell_6 = portable("battery_lithium_cell_6", 4_500_000L, 12_000L, 12_000L);
+    public static final RegistryObject<ItemBattery> battery_schrabidium_portable = portable("battery_schrabidium_portable", 1_000_000L, 5_000L, 5_000L);
+    public static final RegistryObject<ItemBattery> battery_schrabidium_cell = portable("battery_schrabidium_cell", 3_000_000L, 15_000L, 15_000L);
+    public static final RegistryObject<ItemBattery> battery_schrabidium_cell_2 = portable("battery_schrabidium_cell_2", 6_000_000L, 30_000L, 30_000L);
+    public static final RegistryObject<ItemBattery> battery_schrabidium_cell_4 = portable("battery_schrabidium_cell_4", 12_000_000L, 60_000L, 60_000L);
+    public static final RegistryObject<ItemBattery> battery_trixite = portable("battery_trixite", 5_000_000L, 40_000L, 200_000L);
+    public static final RegistryObject<ItemBattery> battery_spark = portable("battery_spark", 100_000_000L, 2_000_000L, 2_000_000L);
+    public static final RegistryObject<ItemBattery> battery_spark_cell_6 = portable("battery_spark_cell_6", 600_000_000L, 2_000_000L, 2_000_000L);
+    public static final RegistryObject<ItemBattery> battery_spark_cell_25 = portable("battery_spark_cell_25", 2_500_000_000L, 2_000_000L, 2_000_000L);
+    public static final RegistryObject<ItemBattery> battery_spark_cell_100 = portable("battery_spark_cell_100", 10_000_000_000L, 5_000_000L, 5_000_000L);
+    public static final RegistryObject<ItemBattery> battery_spark_cell_1000 = portable("battery_spark_cell_1000", 100_000_000_000L, 50_000_000L, 50_000_000L);
+    public static final RegistryObject<ItemBattery> battery_spark_cell_2500 = portable("battery_spark_cell_2500", 250_000_000_000L, 500_000_000L, 500_000_000L);
+    public static final RegistryObject<ItemBattery> battery_spark_cell_10000 = portable("battery_spark_cell_10000", 1_000_000_000_000L, 5_000_000_000L, 5_000_000_000L);
+    public static final RegistryObject<ItemBattery> battery_spark_cell_power = portable("battery_spark_cell_power", 100_000_000_000_000L, 500_000_000_000L, 500_000_000_000L);
+    public static final RegistryObject<ItemBattery> battery_su = portable("battery_su", 1_500L, 0L, 100L);
+    public static final RegistryObject<ItemBattery> battery_su_l = portable("battery_su_l", 3_500L, 0L, 100L);
     public static final RegistryObject<Item> fusion_core_infinite = item("fusion_core_infinite", HbmTab.CONTROL, p -> p.stacksTo(1)).transform(Presets.sprite());
     public static final RegistryObject<Item> canister_empty = item("canister_empty", HbmTab.CONTROL).transform(Presets.sprite());
     public static final RegistryObject<Item> gas_empty = item("gas_empty", HbmTab.CONTROL).transform(Presets.sprite());

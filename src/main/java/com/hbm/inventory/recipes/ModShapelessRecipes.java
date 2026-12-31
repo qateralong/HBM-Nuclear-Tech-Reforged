@@ -83,6 +83,12 @@ public final class ModShapelessRecipes {
     }
 
     private static void shapeless0() {
+        for (String suffix : new String[] {"", "_tiny"}) {
+            shapeless(NS, "mix_radspice" + suffix, "hbm:powder_radspice" + suffix,
+                    "hbm:powder_co60" + suffix, "hbm:powder_sr90" + suffix, "hbm:powder_i131" + suffix,
+                    "hbm:powder_cs137" + suffix, "hbm:powder_xe135" + suffix, "hbm:powder_au198" + suffix,
+                    "hbm:powder_pb209" + suffix, "hbm:powder_at209" + suffix, "hbm:powder_actinium" + suffix);
+        }
         shapeless(NS, "ams_catalyst_aluminium", ItemIds.ams_catalyst_aluminium,
                 ItemIds.ams_catalyst_blank, ItemIds.rune_isa, ItemIds.rune_isa, ItemIds.rune_jera, ItemIds.rune_thurisaz,
                 TagIds.dusts_aluminium, TagIds.dusts_aluminium, TagIds.dusts_aluminium, TagIds.dusts_aluminium);

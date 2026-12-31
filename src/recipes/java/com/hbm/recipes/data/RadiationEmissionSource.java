@@ -23,6 +23,7 @@ public final class RadiationEmissionSource extends DataMapSource<Emission> {
 
     @Override
     protected void values() {
+        block("block_radspice", 20_000F * block);
         block("block_actinium", ac227 * block);
         // port: block_au198 is not a 1.7 block (AU198's frame has no block shape); port-only, at the frame's block strength
         block("block_au198", au198 * block);

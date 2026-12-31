@@ -153,6 +153,15 @@ public final class ModCraftingRecipes {
         compress(NS, "block_pu240", ItemIds.ingot_pu240, ItemIds.block_pu240);
         compress(NS, "block_pu_mix", ItemIds.ingot_pu_mix, ItemIds.block_pu_mix);
         compress(NS, "block_ra226", ItemIds.ingot_ra226, ItemIds.block_ra226);
+        compress(NS, "powder_iron_from_tiny", "hbm:powder_iron_tiny", "hbm:powder_iron");
+        decompress(NS, "powder_iron_tiny", "hbm:powder_iron", "hbm:powder_iron_tiny");
+        compress(NS, "powder_radspice_from_tiny", "hbm:powder_radspice_tiny", "hbm:powder_radspice");
+        decompress(NS, "powder_radspice_tiny", "hbm:powder_radspice", "hbm:powder_radspice_tiny");
+        smelt(NS, "ingot_radspice", "hbm:powder_radspice", "hbm:ingot_radspice", 1.0);
+        compress(NS, "ingot_radspice_from_nuggets", "hbm:nugget_radspice", "hbm:ingot_radspice");
+        decompress(NS, "nugget_radspice", "hbm:ingot_radspice", "hbm:nugget_radspice");
+        compress(NS, "block_radspice", "hbm:ingot_radspice", "hbm:block_radspice");
+        decompress(NS, "ingot_radspice_unpack", "hbm:block_radspice", "hbm:ingot_radspice");
         compress(NS, "block_advanced_alloy", "hbm:ingot_advanced_alloy", "hbm:block_advanced_alloy");
         compress(NS, "block_red_copper", ItemIds.ingot_red_copper, ItemIds.block_red_copper);
         compress(NS, "block_red_phosphorus", ItemIds.powder_fire, ItemIds.block_red_phosphorus);

@@ -470,6 +470,9 @@ public final class HazardRegistrySource {
         frame("polonium").rad(po210).hot(3F).nugget("nugget_polonium").billet("billet_polonium").ingot("ingot_polonium").dust("powder_polonium").block("block_polonium");
         frame("technetium").rad(tc99).nugget("nugget_technetium").billet("billet_technetium").ingot("ingot_technetium");
         frame("ra226").rad(ra226).nugget("nugget_ra226").billet("billet_ra226").ingot("ingot_ra226").dust("powder_ra226").block("block_ra226");
+        frame("neoveline").rad(20_000F).hot(15F).blinding(50F).hydro(4F)
+                .nugget("nugget_radspice").ingot("ingot_radspice").dust("powder_radspice")
+                .dustSmall("powder_radspice_tiny").block("block_radspice");
         frame("actinium").rad(ac227).nugget("nugget_actinium").billet("billet_actinium").ingot("ingot_actinium").dust("powder_actinium").block("block_actinium").dustSmall("powder_actinium_tiny");
         frame("co60").rad(co60).hot(1F).nugget("nugget_co60").billet("billet_co60").ingot("ingot_co60").dust("powder_co60");
         frame("au198").rad(au198).hot(5F).nugget("nugget_au198").billet("billet_au198").ingot("ingot_au198").dust("powder_au198");

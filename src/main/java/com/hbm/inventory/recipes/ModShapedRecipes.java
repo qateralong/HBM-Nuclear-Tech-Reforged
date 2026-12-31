@@ -37,6 +37,7 @@ public final class ModShapedRecipes {
         }
         declared = true;
 
+        portableBatteries();
         shaped0();
         shaped1();
         shaped2();
@@ -46,6 +47,83 @@ public final class ModShapedRecipes {
         shaped6();
         shaped7();
         shaped8();
+    }
+
+    private static void portableBatteries() {
+        family("generic", "red", "aluminium", "aluminium", "minecraft:redstone", "minecraft:redstone", 6, 24);
+        family("advanced", "advanced", "red_copper", "copper", "hbm:sulfur", "hbm:powder_lead", 4, 12);
+        family("lithium_portable", "lithium", "gold", "titanium", "hbm:powder_lithium", "hbm:powder_cobalt", 3, 6);
+        family("schrabidium_portable", "schrabidium", "schrabidium", "schrabidium",
+                "hbm:powder_neptunium", "hbm:powder_schrabidium", 2, 4);
+        basic("trixite", "aluminium", "aluminium", "hbm:powder_power", "hbm:crystal_trixite");
+
+        String wire = "hbm:wire_fine_magnetized_tungsten";
+        String mix = "hbm:powder_spark_mix";
+        String plate = "hbm:plate_dineutronium";
+        String core = "hbm:singularity_spark";
+        empty("spark", "P/S/S", "P", plate, "S", mix);
+        empty("spark_cell_6", "BW/PW/BW", "W", wire, "P", mix, "B", "hbm:battery_spark");
+        empty("spark_cell_25", "W W/SCS/PSP", "W", wire, "P", plate, "S", mix, "C", "hbm:battery_spark_cell_6");
+        empty("spark_cell_100", "W W/BPB/SSS", "W", wire, "P", plate, "S", mix, "B", "hbm:battery_spark_cell_25");
+        empty("spark_cell_1000", "PCP/CSC/PCP", "P", mix, "S", core, "C", "hbm:battery_spark_cell_100");
+        empty("spark_cell_2500", "SCS/CVC/SCS", "S", mix, "C", "hbm:battery_spark_cell_100",
+                "V", "hbm:battery_spark_cell_1000");
+        empty("spark_cell_10000", "OPO/VSV/OPO", "O", "hbm:ingot_osmiridium", "P", plate, "S", core,
+                "V", "hbm:battery_spark_cell_2500");
+        empty("spark_cell_power", "YPY/CSC/YPY", "Y", "hbm:billet_yharonite", "P", plate, "S", core,
+                "C", "hbm:battery_spark_cell_10000");
+
+        for (boolean reverse : new boolean[] {false, true}) {
+            String suffix = reverse ? "_reverse" : "";
+            String top = reverse ? "minecraft:redstone" : "hbm:powder_coal";
+            String bottom = reverse ? "hbm:powder_coal" : "minecraft:redstone";
+            shaped(NS, "battery_su" + suffix, "hbm:battery_su", rows("P", "T", "B"),
+                    "P", "minecraft:paper", "T", top, "B", bottom);
+            for (String metal : new String[] {"aluminium", "copper"}) {
+                shaped(NS, "battery_su_l_" + metal + suffix, "hbm:battery_su_l", rows(" W ", "TPT", "BPB"),
+                        "P", "minecraft:paper", "T", top, "B", bottom, "W", "hbm:wire_fine_" + metal);
+            }
+        }
+    }
+
+    private static void family(String base, String name, String wire, String plate, String top, String bottom,
+                               int middle, int last) {
+        basic(base, wire, plate, top, bottom);
+        String cell = name + "_cell";
+        String input = base;
+        int previous = 1;
+        for (int size : new int[] {1, middle, last}) {
+            String output = size == 1 ? cell : cell + "_" + size;
+            String pattern = switch (size / previous) {
+                case 1 -> "WBW/PBP/WBW";
+                case 2 -> "WPW/BWB/WPW";
+                case 3 -> "WPW/BBB/WPW";
+                case 4 -> "BWB/WPW/BWB";
+                case 6 -> "BBB/WPW/BBB";
+                default -> throw new IllegalArgumentException(output);
+            };
+            empty(output, pattern, "B", "hbm:battery_" + input, "P", "hbm:plate_" + plate,
+                    "W", "hbm:wire_fine_" + wire);
+            input = output;
+            previous = size;
+        }
+    }
+
+    private static void basic(String id, String wire, String plate, String top, String bottom) {
+        String pattern = wire.equals("gold") ? "W W/PTP/PBP" : " W /PTP/PBP";
+        String conductor = "hbm:wire_fine_" + wire;
+        String casing = "hbm:plate_" + plate;
+        empty(id, pattern, "W", conductor, "P", casing, "T", top, "B", bottom);
+        if (!top.equals(bottom)) {
+            shaped(NS, "extended_battery_" + id + "_reverse",
+                    stack("hbm:battery_" + id).with(ComponentIds.battery_charge, 0), rows(pattern.split("/")),
+                    "W", conductor, "P", casing, "T", bottom, "B", top);
+        }
+    }
+
+    private static void empty(String id, String pattern, String... key) {
+        shaped(NS, "extended_battery_" + id, stack("hbm:battery_" + id).with(ComponentIds.battery_charge, 0),
+                rows(pattern.split("/")), key);
     }
 
     private static void shaped0() {
@@ -152,13 +230,13 @@ public final class ModShapedRecipes {
         shaped(NS, "basalt_tiles", ItemIds.basalt_tiles, 4, rows("CC", "CC"), "C", ItemIds.basalt_brick);
         shaped(NS, "battery_redstone", ItemIds.battery_redstone, rows("IRI", "PRP", "IRI"),
                 "I", TagIds.plates_iron, "R", TagIds.storage_blocks_redstone, "P", ItemIds.plate_polymer);
-        shaped(NS, "battery_spark", ItemIds.battery_spark, rows(" W ", "DSD", "DSD"),
+        shaped(NS, "battery_spark", stack(ItemIds.battery_spark).with(ComponentIds.battery_charge, 0), rows(" W ", "DSD", "DSD"),
                 "W", TagIds.wires_dense_magnetized_tungsten, "D", ItemIds.plate_dineutronium,
                 "S", ItemIds.powder_spark_mix);
-        shaped(NS, "battery_trixite", ItemIds.battery_trixite, rows(" W ", "DSD", "DTD"),
+        shaped(NS, "battery_trixite", stack(ItemIds.battery_trixite).with(ComponentIds.battery_charge, 0), rows(" W ", "DSD", "DTD"),
                 "W", TagIds.wires_dense_magnetized_tungsten, "D", TagIds.plates_cast_saturnite,
                 "S", ItemIds.powder_power, "T", ItemIds.crystal_trixite);
-        shaped(NS, "battery_trixite_1", ItemIds.battery_trixite, rows(" W ", "DTD", "DSD"),
+        shaped(NS, "battery_trixite_1", stack(ItemIds.battery_trixite).with(ComponentIds.battery_charge, 0), rows(" W ", "DTD", "DSD"),
                 "W", TagIds.wires_dense_magnetized_tungsten, "D", TagIds.plates_cast_saturnite,
                 "S", ItemIds.powder_power, "T", ItemIds.crystal_trixite);
         shaped(NS, "billet_actinium", ItemIds.billet_actinium, rows("###", "###"), "#", ItemIds.nugget_actinium);
