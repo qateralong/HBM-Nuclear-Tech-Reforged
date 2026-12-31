@@ -1,0 +1,31 @@
+# HBM’s Nuclear Tech: Reforged · v0.0.1
+
+## Установка
+
+Используйте Java 21, Minecraft 1.21.1 и NeoForge 21.1.248. В папку `mods` клиента и сервера положите два файла.
+
+- [Golem Core для NeoForge 1.21.1](https://github.com/Warfactory-Official/Golem-Core/releases/download/v1.0.9/golemcore-neoforge-1.0.9%2B1.21.1.jar) версии 1.0.9, без суффикса `-dev`.
+- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.0.1).
+
+Порт и Continuum используют один идентификатор `hbm`. В одном профиле оставьте только один из них. Для проверки создайте новый мир. Перенос сохранений из 1.12.2 не реализован.
+
+## Сборка
+
+Для сборки нужны Bash, Git, curl, sha256sum и JDK 21. Запустите команды из пустого каталога. Из соседнего каталога `Golem-Core` Gradle берёт сценарии сборки. Скрипт загружает две официальные библиотеки Golem Core для разработки и проверяет их SHA-256. Вспомогательный модуль 26.1 генерирует общие таблицы рецептов, для него Gradle загрузит JDK 25. Для игры достаточно Java 21. Исходники Extended Edition нужны только для сверки.
+
+```bash
+git clone --depth 1 --branch v1.0.9 https://github.com/Warfactory-Official/Golem-Core.git
+git clone --depth 1 --branch v0.0.1 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
+cd HBM-Nuclear-Tech-Reforged
+bash build-1.21.1.sh
+```
+
+Готовый JAR находится в `versions/1.21.1-neoforge/build/release/`. Целевая сборка проекта только для NeoForge 1.21.1. Остальные конфигурации унаследованы от Continuum.
+
+## Происхождение кода
+
+- [NTM Continuum v1.0.9](https://github.com/Warfactory-Official/NTM-Continuum/tree/4a4565ddf51b57d5b9b068958aa760b0a15b10aa) от Warfactory и участников проекта. Основа кода и ресурсов. Сохранены [LICENSE](LICENSE) и [LICENSE.LESSER](LICENSE.LESSER).
+- [Golem Core v1.0.9](https://github.com/Warfactory-Official/Golem-Core/tree/c635df08c9524820ba23a8db5f953b30b2a28718) служит внешней зависимостью.
+- [Extended Edition 3.0.3](https://github.com/Alcatergit/Hbm-s-Nuclear-Tech-GIT/tree/cef4640216b362e3be67fa8be2e63a3cc6903729) от Alcater и участников проекта. Русские названия из `ru_ru.lang` сопоставлены с ключами `item.hbm.ingot_*` для BSCCO, C-4, ферроурана, огнеупорного кирпича, намагниченного вольфрама, осмиридия, кремния и звёздного металла.
+
+В v0.0.1 QaterAlong изменил метаданные мода, ссылки на проект, название артефакта и локализацию. Четыре музыкальные записи из Continuum не включены, соответствующие звуковые события оставлены пустыми.
