@@ -5,6 +5,7 @@ import static com.hbm.inventory.OreDictManager.CO;
 import static com.hbm.inventory.OreDictManager.CU;
 import static com.hbm.inventory.OreDictManager.GOLD;
 import static com.hbm.inventory.OreDictManager.IRON;
+import static com.hbm.inventory.OreDictManager.MINGRADE;
 import static com.hbm.inventory.OreDictManager.SA326;
 import static com.hbm.inventory.OreDictManager.STEEL;
 import static com.hbm.inventory.OreDictManager.TC99;
@@ -54,6 +55,12 @@ public final class DiFurnaceTable extends GenericTableSource<GenericRecipe> {
 
     @Override
     protected void registerDefaults() {
+        // Extended accepts either ingot or powder for each metal, but no plates or gems.
+        addRecipe("advancedAlloy",
+                new RecipeIngredients.AnyOf(List.of(MINGRADE.ingot(), MINGRADE.dust()), 1),
+                new RecipeIngredients.AnyOf(List.of(STEEL.ingot(), STEEL.dust()), 1),
+                new ItemStack(ModItems.ingot_advanced_alloy.get(), 2));
+
         // STEEL
         addRecipe("steelFromIron", IRON, COAL, new ItemStack(ModItems.ingot_steel.get(), 1));
         addRecipe("steelFromCoke", IRON, ANY_COKE, new ItemStack(ModItems.ingot_steel.get(), 1));

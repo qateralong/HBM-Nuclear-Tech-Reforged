@@ -144,6 +144,10 @@ public final class AssemblyMachineTable extends GenericTableSource<GenericRecipe
 
         // plates and ingots
         String autoPlate = "autoswitch.plates";
+        this.register(new GenericRecipe("ass.plateadvancedalloy").setup(30, 100)
+                .outputItems(new ItemStack(ModItems.plate_advanced_alloy.get(), 2))
+                .inputItems(new ComparableStack(ModItems.ingot_advanced_alloy.get(), 3))
+                .setPools(GenericRecipes.POOL_PREFIX_ALT + "plates").setGroup(autoPlate, this));
         this.register(new GenericRecipe("ass.plateiron").setup(60, 100).outputItems(new ItemStack(ModItems.plate_iron.get(), 1)).inputItems(IRON.ingot()).setPools(GenericRecipes.POOL_PREFIX_ALT + "plates").setGroup(autoPlate, this));
         this.register(new GenericRecipe("ass.plategold").setup(60, 100).outputItems(new ItemStack(ModItems.plate_gold.get(), 1)).inputItems(GOLD.ingot()).setPools(GenericRecipes.POOL_PREFIX_ALT + "plates").setGroup(autoPlate, this));
         this.register(new GenericRecipe("ass.platetitanium").setup(60, 100).outputItems(new ItemStack(ModItems.plate_titanium.get(), 1)).inputItems(TI.ingot()).setPools(GenericRecipes.POOL_PREFIX_ALT + "plates").setGroup(autoPlate, this));

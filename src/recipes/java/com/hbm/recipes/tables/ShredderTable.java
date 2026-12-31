@@ -54,6 +54,10 @@ public final class ShredderTable extends RecipeSource<Row> {
 
     @Override
     protected void registerDefaults() {
+        setRecipe(ModItems.ingot_advanced_alloy.get(), new ItemStack(ModItems.powder_advanced_alloy.get(), 1));
+        setRecipe(ModItems.coil_advanced_alloy.get(), new ItemStack(ModItems.powder_advanced_alloy.get(), 1));
+        setRecipe(ModItems.coil_advanced_torus.get(), new ItemStack(ModItems.powder_advanced_alloy.get(), 2));
+
 
         /* Primary recipes */
         setRecipe(ModItems.scrap.get(), new ItemStack(ModItems.dust.get()));

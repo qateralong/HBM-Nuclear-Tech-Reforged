@@ -46,6 +46,9 @@ public final class PressTable extends RecipeSource<Row> {
 
     @Override
     protected void registerDefaults() {
+        makeRecipe(StampType.PLATE, new ComparableStack(ModItems.ingot_advanced_alloy.get()), ModItems.plate_advanced_alloy.get());
+        makeRecipe(StampType.WIRE, new ComparableStack(ModItems.ingot_advanced_alloy.get()), new ItemStack(ModItems.wire_advancedalloy.get(), 8));
+
 
         makeRecipe(StampType.FLAT, dust("quartz"),                                                        Items.QUARTZ); // 1.7 NETHERQUARTZ.dust()
         makeRecipe(StampType.FLAT, dust("lapis"),                                                         new ItemStack(Items.LAPIS_LAZULI)); // 1.7 LAPIS.dust(), dye:4

@@ -4,6 +4,10 @@ import com.hbm.Constants;
 import com.hbm.api.environment.Environment;
 import com.hbm.blocks.machine.MachineDiFurnace;
 import com.hbm.inventory.container.ContainerDiFurnace;
+import com.hbm.inventory.recipes.AssemblyMachineRecipes;
+import com.hbm.inventory.recipes.PressRecipes;
+import com.hbm.inventory.recipes.ShredderRecipes;
+import com.hbm.items.machine.ModStampItems;
 import com.hbm.inventory.recipes.DiFurnaceRecipes;
 import com.hbm.items.ModItems;
 import com.hbm.items.ModMachineItems;
@@ -35,6 +39,41 @@ public final class DiFurnaceGameTests {
 
     public static final GameTests.Suite TESTS = GameTests.suite(Constants.MOD_ID);
 
+    public static final GameTests.Function ADVANCED_ALLOY =
+            TESTS.function("reforged_advanced_alloy", 100, () -> DiFurnaceGameTests::advancedAlloy);
+
+    private static void advancedAlloy(GameTestHelper helper) {
+        DiFurnaceRecipes.INSTANCE.registerRecipes();
+        var alloy = ModItems.ingot_advanced_alloy.get();
+        for (var copper : java.util.List.of(ModItems.ingot_red_copper.get(), ModItems.powder_red_copper.get())) {
+            for (var steel : java.util.List.of(ModItems.ingot_steel.get(), ModItems.powder_steel.get())) {
+                var match = DiFurnaceRecipes.INSTANCE.getMatch(new ItemStack(copper), new ItemStack(steel));
+                helper.assertTrue(match != null && match.firstCount() == 1 && match.secondCount() == 1
+                        && match.recipe().outputItem[0].is(alloy) && match.recipe().outputItem[0].getCount() == 2,
+                        "Alloy furnace failed for " + copper + " and " + steel);
+            }
+        }
+        helper.assertTrue(DiFurnaceRecipes.INSTANCE.getMatch(new ItemStack(ModItems.ingot_red_copper.get()),
+                new ItemStack(ModItems.plate_steel.get())) == null, "Steel plates must not substitute for ingots");
+        PressRecipes.register();
+        var plate = PressRecipes.getOutput(new ItemStack(alloy), new ItemStack(ModStampItems.stamp_steel_plate.get()));
+        var wire = PressRecipes.getOutput(new ItemStack(alloy), new ItemStack(ModStampItems.stamp_steel_wire.get()));
+        helper.assertTrue(plate.is(ModItems.plate_advanced_alloy.get()) && plate.getCount() == 1, "Plate stamp");
+        helper.assertTrue(wire.is(ModItems.wire_advancedalloy.get()) && wire.getCount() == 8, "Wire stamp");
+        AssemblyMachineRecipes.INSTANCE.registerRecipes();
+        var row = AssemblyMachineRecipes.INSTANCE.getRecipe("ass.plateadvancedalloy");
+        helper.assertTrue(row != null && row.inputItem[0].stacksize == 3 && row.duration == 30
+                && row.outputItem[0].is(ModItems.plate_advanced_alloy.get()) && row.outputItem[0].getCount() == 2,
+                "Assembly machine plate yield");
+        ShredderRecipes.register();
+        for (var item : java.util.List.of(alloy, ModItems.coil_advanced_alloy.get(), ModItems.coil_advanced_torus.get())) {
+            var powder = ShredderRecipes.getShredderResult(new ItemStack(item));
+            helper.assertTrue(powder.is(ModItems.powder_advanced_alloy.get())
+                    && powder.getCount() == (item == ModItems.coil_advanced_torus.get() ? 2 : 1), "Recycling " + item);
+        }
+        helper.succeed();
+    }
+
     public static final GameTests.Function RECIPES =
             TESTS.function("difurnace_recipes", 20, () -> DiFurnaceGameTests::recipes);
     public static final GameTests.Function SHREDDER_RULES =
@@ -56,9 +95,9 @@ public final class DiFurnaceGameTests {
 
     public static void recipes(GameTestHelper helper) {
         DiFurnaceRecipes.INSTANCE.registerRecipes();
-        // 1.7 BlastFurnaceRecipes: 13 default entries (fix phase 3 added napalm, starmetal, meteorite ingot and the alloyed
+        // One Extended alloy row plus 13 default entries (fix phase 3 added napalm, starmetal, meteorite ingot and the alloyed
         // sword and removed the 1.12.2 neutron reflectors)
-        helper.assertTrue(DiFurnaceRecipes.INSTANCE.recipeOrderedList.size() == 13,
+        helper.assertTrue(DiFurnaceRecipes.INSTANCE.recipeOrderedList.size() == 14,
                 "Legacy DiFurnace dependency-complete recipe count changed");
         DiFurnaceRecipes.Match match = DiFurnaceRecipes.INSTANCE.getMatch(
                 new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COAL));

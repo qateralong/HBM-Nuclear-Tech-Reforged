@@ -409,6 +409,7 @@ public final class ModCraftingRecipes {
         smelt(NS, "ingot_schrabidium_5", ItemIds.crystal_schrabidium, ItemIds.ingot_schrabidium, 2.0, 2);
         smelt(NS, "ingot_sr90", ItemIds.powder_sr90, ItemIds.ingot_sr90, 1.0);
         smelt(NS, "ingot_starmetal", ItemIds.crystal_starmetal, ItemIds.ingot_starmetal, 2.0, 2);
+        smelt(NS, "ingot_advanced_alloy", "hbm:powder_advanced_alloy", "hbm:ingot_advanced_alloy", 1.0);
         smelt(NS, "ingot_steel", ItemIds.powder_steel, ItemIds.ingot_steel, 1.0);
         smelt(NS, "ingot_tantalium", ItemIds.powder_tantalium, ItemIds.ingot_tantalium, 1.0);
         smelt(NS, "ingot_tcalloy", ItemIds.powder_tcalloy, ItemIds.ingot_tcalloy, 1.0);

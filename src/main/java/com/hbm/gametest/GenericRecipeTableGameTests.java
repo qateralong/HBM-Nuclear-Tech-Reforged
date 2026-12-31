@@ -98,18 +98,18 @@ public final class GenericRecipeTableGameTests {
 
     static {
         // one port-only row (ass.bobbleclawd) more than 1.7 in every mode
-        EXPECTED_COUNTS.put("assembly_machine.noex_no528", 635);
-        EXPECTED_COUNTS.put("assembly_machine.ex_no528", 635);
-        EXPECTED_COUNTS.put("assembly_machine.noex_528", 625);
-        EXPECTED_COUNTS.put("assembly_machine.ex_528", 625);
+        EXPECTED_COUNTS.put("assembly_machine.noex_no528", 636);
+        EXPECTED_COUNTS.put("assembly_machine.ex_no528", 636);
+        EXPECTED_COUNTS.put("assembly_machine.noex_528", 626);
+        EXPECTED_COUNTS.put("assembly_machine.ex_528", 626);
         EXPECTED_COUNTS.put("blast_furnace.noex_no528", 18);
         EXPECTED_COUNTS.put("blast_furnace.ex_no528", 18);
         EXPECTED_COUNTS.put("blast_furnace.noex_528", 18);
         EXPECTED_COUNTS.put("blast_furnace.ex_528", 18);
-        EXPECTED_COUNTS.put("difurnace.noex_no528", 13);
-        EXPECTED_COUNTS.put("difurnace.ex_no528", 13);
-        EXPECTED_COUNTS.put("difurnace.noex_528", 13);
-        EXPECTED_COUNTS.put("difurnace.ex_528", 13);
+        EXPECTED_COUNTS.put("difurnace.noex_no528", 14);
+        EXPECTED_COUNTS.put("difurnace.ex_no528", 14);
+        EXPECTED_COUNTS.put("difurnace.noex_528", 14);
+        EXPECTED_COUNTS.put("difurnace.ex_528", 14);
         EXPECTED_COUNTS.put("fluid_breeder.noex_no528", 3);
         EXPECTED_COUNTS.put("fluid_breeder.ex_no528", 3);
         EXPECTED_COUNTS.put("fluid_breeder.noex_528", 3);
