@@ -1,11 +1,11 @@
-# HBM’s Nuclear Tech: Reforged · v0.1.0
+# HBM’s Nuclear Tech: Reforged · v0.1.1
 
 ## Установка
 
 Используйте Java 21, Minecraft 1.21.1 и NeoForge 21.1.248. В папку `mods` клиента и сервера положите два файла.
 
 - [Golem Core для NeoForge 1.21.1](https://github.com/Warfactory-Official/Golem-Core/releases/download/v1.0.9/golemcore-neoforge-1.0.9%2B1.21.1.jar) версии 1.0.9, без суффикса `-dev`.
-- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.1.0).
+- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.1.1).
 
 Порт и Continuum используют один идентификатор `hbm`. В одном профиле оставьте только один из них. Для проверки создайте новый мир. Перенос сохранений из 1.12.2 не реализован.
 
@@ -15,7 +15,7 @@
 
 ```bash
 git clone --depth 1 --branch v1.0.9 https://github.com/Warfactory-Official/Golem-Core.git
-git clone --depth 1 --branch v0.1.0 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
+git clone --depth 1 --branch v0.1.1 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
 cd HBM-Nuclear-Tech-Reforged
 bash build-1.21.1.sh
 ```
@@ -65,6 +65,47 @@ bash build-1.21.1.sh
 
 Неовелин использует идентификаторы `radspice` из Extended. Для актиния-227 используется существующий `powder_actinium`. Реализованы радиация, нагрев, ослепление и реакция с водой. Токсичность и контактное загрязнение не перенесены. Паровые батареи и стационарный накопитель из неовелина пока не входят в сборку.
 
+## v0.1.1
+
+В новых чанках добавлены жилы из `HbmWorldGen.generateOres` Extended Edition 3.0.3. Существующие слои малахита и ванильная генерация меди сохраняются. Указаны высоты центров. Границы жил могут выходить за диапазон.
+
+| Генератор | Y | Частота по умолчанию | Размер |
+|---|---|---|---|
+| `extended_copper` | 5–49 | 12 попыток на чанк, параметр `2.04_copperSpawnrate` | 6 |
+| `extended_malachite` | 6–45 | 1 попытка на чанк при `2.L01_enableMalachite` | 7 |
+| `ore_depth_nether_nitan_floor` | 0–2 от нижней границы | 1 шанс из 16 | 7 |
+| `ore_depth_nether_nitan_roof` | 125–127 | 1 шанс из 16 | 7 |
+
+Медь использует блок Minecraft, малахит — `hbm:stone_resource_malachite`. Оба генератора учитывают `2.D00_overworldOres`. Обе залежи нитана учитывают `2.D01_netherOres` и используют заполнение 0,6.
+
+### Особые руды
+
+Числовые ID измерений Extended заменены пустыми тегами биомов. Для каждой руды можно задать свой список. Например, чтобы включить реий в горах, добавьте файл `data/hbm/tags/worldgen/biome/has_feature/extended_ore_reiium.json` в пакет данных мира.
+
+```json
+{"replace": false, "values": ["minecraft:stony_peaks"]}
+```
+
+Доступны суффиксы `reiium`, `weidanium`, `verticium`, `unobtainium`, `daffergon` и `australium`. В выбранных биомах выполняется одна попытка на чанк с размером 3 на Y 14–31 в блоках из тега `minecraft:base_stone_overworld`. Старый генератор австралия работает независимо. Для пяти новых руд используется алмазная кирка, а переплавка даёт один слиток. Это адаптация для текущей системы инструментов.
+
+### Необязательный пакет данных
+
+[extended-ores-v0.1.1.zip](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/download/v0.1.1/extended-ores-v0.1.1.zip) можно добавить при создании мира или положить в `datapacks` существующего мира перед запуском. Распаковывать архив не нужно. После перезапуска ищите руды в новых чанках. Для проверки используйте `/datapack list enabled`.
+
+| Руда | Биом из пакета |
+|---|---|
+| Реий | `minecraft:stony_peaks` |
+| Вейданий | `minecraft:badlands` |
+| Вертиций | `minecraft:lush_caves` |
+| Недостатий | `minecraft:jagged_peaks` |
+| Даффергон | `minecraft:dripstone_caves` |
+
+Это пример распределения для Minecraft 1.21.1. Исходники пакета лежат в `datapacks/extended-ores`. Для сборки упакуйте содержимое этой папки в ZIP так, чтобы `pack.mcmeta` находился в корне архива.
+
+### Метеориты
+
+В списке выбора руды 55 позиций. Десять руд Extended сохраняют относительные веса из `Meteorite.getRandomOre`. Железо, редкоземельная руда и кобальт из Continuum получили по одной позиции. Прежние рецепты метеоритной меди и алюминия сохранены. Для серы применяется стандартная механика удачи порта.
+
 ### Серверные тесты
 
 В каталоге проекта выполните команды ниже. Сценарий запускает тестовый мир в `versions/1.21.1-neoforge/runs/gametest` и пересоздаёт его при каждом запуске. Для генерации данных и серверных тестов клиентские ресурсы не нужны.
@@ -77,7 +118,7 @@ if [[ ! -e "$moddev/minecraft_assets.properties" ]]; then
 fi
 bash build-1.21.1.sh --no-parallel :1.21.1-neoforge:runGameTestServer \
     -x :1.21.1-neoforge:downloadAssets \
-    '-Pgametest.filter=.*(reforged_.*|difurnace_recipes|press_casing|recipe_generic_counts|assembly_factory_.*|chemical_factory_.*|arc_welder_.*|shredder_.*|hooks_battery_socket_sc_discharge|gapsa_battery_sc|hazard_registry_17)'
+    '-Pgametest.filter=.*(reforged_.*|difurnace_recipes|press_casing|recipe_generic_counts|assembly_factory_.*|chemical_factory_.*|arc_welder_.*|shredder_.*|hooks_battery_socket_sc_discharge|gapsa_battery_sc|hazard_registry_17|ore_vein_.*|ore_targets|ore_depth_deposit|ore_counts|ore_smoldering|ore_deepslate_twin|wg_meteor_charms)'
 ```
 
 Тесты `reforged_alloy_storage`, `reforged_blade_cycle` и `reforged_shredder_upgrade` проверяют упаковку слитков и крафт катушки, последний цикл лезвий и повторный запуск после ремонта, а также оба рецепта улучшения.

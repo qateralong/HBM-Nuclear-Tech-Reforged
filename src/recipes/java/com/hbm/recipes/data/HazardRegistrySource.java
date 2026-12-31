@@ -470,6 +470,8 @@ public final class HazardRegistrySource {
         frame("polonium").rad(po210).hot(3F).nugget("nugget_polonium").billet("billet_polonium").ingot("ingot_polonium").dust("powder_polonium").block("block_polonium");
         frame("technetium").rad(tc99).nugget("nugget_technetium").billet("billet_technetium").ingot("ingot_technetium");
         frame("ra226").rad(ra226).nugget("nugget_ra226").billet("billet_ra226").ingot("ingot_ra226").dust("powder_ra226").block("block_ra226");
+        frame(null).rad(u).ore("ore_meteor_uranium");
+        frame(null).rad(th232).ore("ore_meteor_thorium");
         frame("neoveline").rad(20_000F).hot(15F).blinding(50F).hydro(4F)
                 .nugget("nugget_radspice").ingot("ingot_radspice").dust("powder_radspice")
                 .dustSmall("powder_radspice_tiny").block("block_radspice");

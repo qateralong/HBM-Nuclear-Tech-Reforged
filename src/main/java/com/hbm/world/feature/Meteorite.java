@@ -343,12 +343,27 @@ public class Meteorite {
         return l;
     }
 
+    private static void addOre(List<BlockState> ores, String type, int weight) {
+        BlockState state = ModTerrainBlocks.ore_meteor(type).defaultBlockState();
+        for (int i = 0; i < weight; i++) ores.add(state);
+    }
+
     protected List<BlockState> getRandomOre() {
-        // 1.7: one ore_meteor of each EnumMeteorType, in enum order
-        List<BlockState> ores = new ArrayList<>();
-        for (String type : new String[] {"iron", "copper", "aluminium", "rareearth", "cobalt"}) {
-            ores.add(ModTerrainBlocks.ore_meteor(type).defaultBlockState());
-        }
+        // Extended weights, plus one entry each for the three Continuum-only ores.
+        List<BlockState> ores = new ArrayList<>(55);
+        addOre(ores, "uranium", 3);
+        addOre(ores, "thorium", 5);
+        addOre(ores, "titanium", 6);
+        addOre(ores, "sulfur", 7);
+        addOre(ores, "copper", 8);
+        addOre(ores, "tungsten", 5);
+        addOre(ores, "aluminium", 7);
+        addOre(ores, "lead", 6);
+        addOre(ores, "lithium", 4);
+        addOre(ores, "starmetal", 1);
+        addOre(ores, "iron", 1);
+        addOre(ores, "rareearth", 1);
+        addOre(ores, "cobalt", 1);
         return ores;
     }
 

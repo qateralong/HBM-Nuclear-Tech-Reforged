@@ -160,6 +160,19 @@ public final class ModCraftingRecipes {
         smelt(NS, "ingot_radspice", "hbm:powder_radspice", "hbm:ingot_radspice", 1.0);
         compress(NS, "ingot_radspice_from_nuggets", "hbm:nugget_radspice", "hbm:ingot_radspice");
         decompress(NS, "nugget_radspice", "hbm:ingot_radspice", "hbm:nugget_radspice");
+        for (String metal : new String[] {"reiium", "weidanium", "verticium", "unobtainium", "daffergon"}) {
+            String ingot = "hbm:ingot_" + metal;
+            smelt(NS, "smelt_ore_" + metal, "hbm:ore_" + metal, ingot, 1.0);
+            compress(NS, "block_" + metal, ingot, "hbm:block_" + metal);
+            decompress(NS, "unpack_" + metal, "hbm:block_" + metal, ingot);
+        }
+        smelt(NS, "ore_meteor_uranium", "hbm:ore_meteor_uranium", "hbm:ingot_uranium", 12.0, 2);
+        smelt(NS, "ore_meteor_thorium", "hbm:ore_meteor_thorium", "hbm:ingot_th232", 6.0, 2);
+        smelt(NS, "ore_meteor_titanium", "hbm:ore_meteor_titanium", "hbm:ingot_titanium", 6.0, 3);
+        smelt(NS, "ore_meteor_tungsten", "hbm:ore_meteor_tungsten", "hbm:ingot_tungsten", 12.0, 3);
+        smelt(NS, "ore_meteor_lead", "hbm:ore_meteor_lead", "hbm:ingot_lead", 6.0, 3);
+        smelt(NS, "ore_meteor_lithium", "hbm:ore_meteor_lithium", "hbm:lithium", 20.0);
+        smelt(NS, "ore_meteor_starmetal", "hbm:ore_meteor_starmetal", "hbm:ingot_starmetal", 50.0);
         compress(NS, "block_radspice", "hbm:ingot_radspice", "hbm:block_radspice");
         decompress(NS, "ingot_radspice_unpack", "hbm:block_radspice", "hbm:ingot_radspice");
         compress(NS, "block_advanced_alloy", "hbm:ingot_advanced_alloy", "hbm:block_advanced_alloy");

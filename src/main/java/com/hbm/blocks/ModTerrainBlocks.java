@@ -229,6 +229,28 @@ public final class ModTerrainBlocks {
                     .loot(Loot.nothing()) // one drop item, silk touch the block, in Java
                     .tag(BlockTag.PICKAXE));
         }
+        for (String metal : new String[] {"reiium", "weidanium", "verticium", "unobtainium", "daffergon"}) {
+            block("ore_" + metal, Block::new, p -> p.strength(5F, 10F).requiresCorrectToolForDrops(), HbmTab.RESOURCES)
+                    .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE)
+                    .tag(BlockTag.of("minecraft:needs_diamond_tool")).tag(BlockTag.of("c:ores/" + metal));
+            block("block_" + metal, Block::new, p -> p.strength(5F, 10F).requiresCorrectToolForDrops(), HbmTab.BLOCKS)
+                    .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE)
+                    .tag(BlockTag.of("c:storage_blocks/" + metal));
+        }
+        for (String v : new String[] {"uranium", "thorium", "titanium", "sulfur", "tungsten", "lead", "lithium", "starmetal"}) {
+            boolean star = v.equals("starmetal");
+            var ore = block("ore_meteor_" + v, Block::new,
+                    p -> p.strength(star ? 10F : 5F, star ? 100F : 10F).requiresCorrectToolForDrops(), HbmTab.RESOURCES)
+                    .transform(Presets.cubeAll()).tag(BlockTag.PICKAXE)
+                    .loot(v.equals("sulfur") ? Loot.oreMultiplied("hbm:sulfur", 2, 2) : Loot.self());
+            switch (v) {
+                case "starmetal" -> ore.tag(BlockTag.of("minecraft:needs_diamond_tool"));
+                case "titanium", "sulfur" -> ore.tag(BlockTag.of("minecraft:needs_stone_tool"));
+                case "lithium" -> { } // wooden pickaxe
+                default -> ore.tag(BlockTag.NEEDS_IRON_TOOL);
+            }
+            METEOR_ORES.put(v, ore);
+        }
         for (String v : new String[]{"iron", "copper", "aluminium", "rareearth", "cobalt"}) {
             METEOR_ORES.put(v, block("ore_meteor_" + v, Block::new, ModTerrainBlocks::stoneOre, HbmTab.BLOCKS)
                     .transform(cube("hbm:blocks/ore_meteor." + v)));

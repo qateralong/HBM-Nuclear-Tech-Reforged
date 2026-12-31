@@ -153,6 +153,7 @@ public final class HbmGameTestSuites {
             list.add(AE2GameTests.TESTS);
             list.add(TelexGameTests.TESTS);
             list.add(AutocalGameTests.TESTS);
+            list.add(ExtendedOreGameTests.TESTS);
             list.add(ExtendedBatteryGameTests.TESTS);
             list.add(ShredderGameTests.TESTS);
             list.add(RadioProviderGameTests.TESTS);

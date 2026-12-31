@@ -3,6 +3,7 @@ package com.hbm.world.gen;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.hbm.config.WorldConfig;
+import dev.golem.core.dejson.Data;
 import dev.golem.core.dejson.Features;
 
 import java.util.ArrayList;
@@ -120,6 +121,17 @@ public final class ModBiomeModifiers {
                 LOCAL_MODIFICATIONS);
 
         addFeatures(NS, "overworld_ores", "#minecraft:is_overworld", overworldOres(), UNDERGROUND_ORES);
+        // Extended used numeric dimension IDs. Packs opt in by listing the matching biomes.
+        for (String material : new String[] {"reiium", "weidanium", "australium", "verticium", "unobtainium", "daffergon"}) {
+            String id = "extended_ore_" + material;
+            String tag = "has_feature/" + id;
+            JsonObject emptyTag = new JsonObject();
+            emptyTag.add("values", new JsonArray());
+            Data.declare("data/hbm/tags/worldgen/biome/" + tag + ".json", emptyTag);
+            String feature = vein(id, "hbm:ore_" + material, List.of(), count(1), 3, 14, 18, stoneHost());
+            addFeatures(NS, id, "#hbm:" + tag, List.of(feature), UNDERGROUND_ORES);
+        }
+
         // 1.7: bog dirt replaces dirt in BiomeDictionary SWAMP biomes, 3 veins of 16 at y 55..64, behind 2.D00_overworldOres
         String bogDirt = vein("dirt_swamp", "hbm:dirt_swamp", List.of(cfgSwitch(WorldgenKeys.OVERWORLD_ORES)), count(3), 16, 55, 10,
                 blockHost("minecraft:dirt"));
@@ -186,6 +198,11 @@ public final class ModBiomeModifiers {
         twinVein(out, "ore_titanium", on, cfgCount(WorldgenKeys.TITANIUM, 1), 6, 5, 30);
         twinVein(out, "ore_sulfur", on, cfgCount(WorldgenKeys.SULFUR, 1), 8, 5, 30);
         twinVein(out, "ore_aluminium", on, cfgCount(WorldgenKeys.ALUMINIUM, 1), 6, 5, 40);
+        out.add(vein("extended_copper", "minecraft:copper_ore", on, cfgCount(WorldgenKeys.COPPER, 1),
+                6, 5, 45, stone));
+        out.add(vein("extended_malachite", "hbm:stone_resource_malachite",
+                List.of(cfgSwitch(WorldgenKeys.OVERWORLD_ORES), cfgSwitch(WorldgenKeys.MALACHITE)),
+                count(1), 7, 6, 40, stone));
         twinVein(out, "ore_fluorite", on, cfgCount(WorldgenKeys.FLUORITE, 1), 4, 5, 45);
         twinVein(out, "ore_niter", on, cfgCount(WorldgenKeys.NITER, 1), 6, 5, 30);
         twinVein(out, "ore_tungsten", on, cfgCount(WorldgenKeys.TUNGSTEN, 1), 8, 5, 30);
@@ -256,9 +273,12 @@ public final class ModBiomeModifiers {
         placed("bedrock_ore_nether", on, rarity(10), biome());
         out.add(NS + ":bedrock_ore_nether");
 
-        // DepthDeposit.generateConditionNether: neodymium only (no nitan in 1.7), at the floor and against the roof
+        // Extended deposits occur at both bedrock boundaries.
         out.add(depth("ore_depth_nether_neodymium", 16, 0.6, true, false, on));
         out.add(depth("ore_depth_nether_neodymium", 16, 0.6, true, true, on));
+
+        out.add(depth("ore_depth_nether_nitan", 16, 0.6, true, false, on));
+        out.add(depth("ore_depth_nether_nitan", 16, 0.6, true, true, on));
 
         // 30 smoldering columns and one geyser column, d = 16 + rand(96), scanning d-5..d
         out.add(crust("nether_smoldering", "hbm:ore_nether_smoldering", 30));
