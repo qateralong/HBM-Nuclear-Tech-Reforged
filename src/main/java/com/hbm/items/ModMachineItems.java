@@ -96,6 +96,10 @@ public final class ModMachineItems {
     // Shredder blades (wear parts; two per shredder). Durabilities are the 1.12.2 values; desh has
     // none, which means unbreakable (the original's maxDamage == 0).
 
+    public static final RegistryObject<ItemBlades> blades_advanced_alloy = REG.<ItemBlades>item(
+            "blades_advanced_alloy", ItemBlades::new, p -> p.stacksTo(1).durability(256))
+            .transform(Presets.sprite());
+
     public static final RegistryObject<ItemBlades> blades_steel = REG.<ItemBlades>item(
             "blades_steel", ItemBlades::new, p -> p.stacksTo(1).durability(400))
             .transform(Presets.sprite());
@@ -204,6 +208,7 @@ public final class ModMachineItems {
         ModTabs.addTo(HbmTab.CONTROL, laser_crystal_cmb);
         ModTabs.addTo(HbmTab.CONTROL, laser_crystal_bale);
         ModTabs.addTo(HbmTab.CONTROL, laser_crystal_digamma);
+        ModTabs.addTo(HbmTab.CONTROL, blades_advanced_alloy);
         ModTabs.addTo(HbmTab.CONTROL, blades_steel);
         ModTabs.addTo(HbmTab.CONTROL, blades_titanium);
         ModTabs.addTo(HbmTab.CONTROL, blades_desh);

@@ -1,11 +1,11 @@
-# HBM’s Nuclear Tech: Reforged · v0.0.4
+# HBM’s Nuclear Tech: Reforged · v0.0.5
 
 ## Установка
 
 Используйте Java 21, Minecraft 1.21.1 и NeoForge 21.1.248. В папку `mods` клиента и сервера положите два файла.
 
 - [Golem Core для NeoForge 1.21.1](https://github.com/Warfactory-Official/Golem-Core/releases/download/v1.0.9/golemcore-neoforge-1.0.9%2B1.21.1.jar) версии 1.0.9, без суффикса `-dev`.
-- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.0.4).
+- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.0.5).
 
 Порт и Continuum используют один идентификатор `hbm`. В одном профиле оставьте только один из них. Для проверки создайте новый мир. Перенос сохранений из 1.12.2 не реализован.
 
@@ -15,7 +15,7 @@
 
 ```bash
 git clone --depth 1 --branch v1.0.9 https://github.com/Warfactory-Official/Golem-Core.git
-git clone --depth 1 --branch v0.0.4 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
+git clone --depth 1 --branch v0.0.5 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
 cd HBM-Nuclear-Tech-Reforged
 bash build-1.21.1.sh
 ```
@@ -52,3 +52,24 @@ bash build-1.21.1.sh
 ## v0.0.4
 
 В v0.0.4 добавлены `hbm:block_advanced_alloy` и `hbm:wire_dense_advancedalloy`. Рецепт сварки повторяет параметры Extended Edition (100 тиков при 10 000 HE/тик). Рецепт катушки выдаёт существующий блок `hbm:hadron_coil_alloy`.
+
+## v0.0.5
+
+В v0.0.5 добавлены `hbm:blades_advanced_alloy` с прочностью 256, рецепт изготовления, ремонт и альтернативный рецепт `hbm:upgrade_shredder`. Старый рецепт с титановыми лезвиями сохранён. Лезвия используют механизм износа `ItemBlades` и занимают слоты 27 и 28 измельчителя.
+
+### Серверные тесты
+
+В каталоге проекта выполните команды ниже. Сценарий запускает тестовый мир в `versions/1.21.1-neoforge/runs/gametest` и пересоздаёт его при каждом запуске. Для генерации данных и серверных тестов клиентские ресурсы не нужны.
+
+```bash
+moddev=versions/1.21.1-neoforge/build/moddev
+mkdir -p "$moddev/server-assets"
+if [[ ! -e "$moddev/minecraft_assets.properties" ]]; then
+    printf 'assets_root=%s/server-assets\nasset_index=headless\n' "$PWD/$moddev" > "$moddev/minecraft_assets.properties"
+fi
+bash build-1.21.1.sh --no-parallel :1.21.1-neoforge:runGameTestServer \
+    -x :1.21.1-neoforge:downloadAssets \
+    '-Pgametest.filter=.*(reforged_.*|difurnace_recipes|press_casing|recipe_generic_counts|assembly_factory_.*|chemical_factory_.*|arc_welder_.*|shredder_.*)'
+```
+
+Тесты `reforged_alloy_storage`, `reforged_blade_cycle` и `reforged_shredder_upgrade` проверяют упаковку слитков и крафт катушки, последний цикл лезвий и повторный запуск после ремонта, а также оба рецепта улучшения.

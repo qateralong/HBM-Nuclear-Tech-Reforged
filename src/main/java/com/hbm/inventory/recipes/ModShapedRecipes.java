@@ -231,6 +231,10 @@ public final class ModShapedRecipes {
                 "P", TagIds.plates_titanium, "T", TagIds.ingots_titanium);
         shaped(NS, "blades_desh", ItemIds.blades_desh, rows(" P ", "PBP", " P "),
                 "P", ItemIds.plate_desh, "B", ItemIds.blades_titanium);
+        shaped(NS, "blades_advanced_alloy", "hbm:blades_advanced_alloy", rows(" P ", "PIP", " P "),
+                "P", "hbm:plate_advanced_alloy", "I", "hbm:ingot_advanced_alloy");
+        shaped(NS, "blades_advanced_alloy_repair", "hbm:blades_advanced_alloy", rows("PBP"),
+                "P", "hbm:plate_advanced_alloy", "B", "hbm:blades_advanced_alloy");
         shaped(NS, "blades_steel", ItemIds.blades_steel, rows(" P ", "PIP", " P "),
                 "P", TagIds.plates_steel, "I", TagIds.ingots_steel);
         shaped(NS, "blades_titanium", ItemIds.blades_titanium, rows(" P ", "PIP", " P "),
@@ -1658,6 +1662,9 @@ public final class ModShapedRecipes {
                 "S", TagIds.plates_steel, "P", ItemIds.powder_fire, "U", ItemIds.upgrade_template);
         shaped(NS, "upgrade_screm", ItemIds.upgrade_screm, rows("SUS", "SCS", "SUS"),
                 "S", TagIds.plates_steel, "U", ItemIds.upgrade_template, "C", ItemIds.crystal_xen);
+        shaped(NS, "upgrade_shredder_extended", ItemIds.upgrade_shredder, rows("PHP", "CUC", "DTD"),
+                "P", ItemIds.motor, "H", VanillaIds.hopper, "C", "hbm:blades_advanced_alloy", "U", ItemIds.upgrade_smelter,
+                "D", TagIds.plates_titanium, "T", ItemIds.machine_transformer);
         shaped(NS, "upgrade_shredder", ItemIds.upgrade_shredder, rows("PHP", "CUC", "DTD"),
                 "P", ItemIds.motor, "H", VanillaIds.hopper, "C", ItemIds.blades_titanium, "U", ItemIds.upgrade_smelter,
                 "D", TagIds.plates_titanium, "T", ItemIds.machine_transformer);
