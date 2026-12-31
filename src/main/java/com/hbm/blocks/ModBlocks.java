@@ -167,6 +167,28 @@ public final class ModBlocks {
     public static final RegistryObject<Block> block_radspice = block("block_radspice", HbmTab.BLOCKS,
             p -> p.requiresCorrectToolForDrops().strength(5.0F, 10.0F).sound(SoundType.METAL))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
+    private static BlockBehaviour.Properties panelProperties(BlockBehaviour.Properties p) {
+        return p.requiresCorrectToolForDrops().strength(5.0F, 10.0F).sound(SoundType.METAL);
+    }
+
+    private static RegistryObject<Block> panel(String id) {
+        var base = block(id, HbmTab.BLOCKS, ModBlocks::panelProperties)
+                .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);
+        String texture = "hbm:blocks/" + id;
+        slab(id + "_slab", HbmTab.BLOCKS, texture, ModBlocks::panelProperties).tag(BlockTag.PICKAXE);
+        stairs(id + "_stairs", HbmTab.BLOCKS, base, texture, ModBlocks::panelProperties).tag(BlockTag.PICKAXE);
+        return base;
+    }
+
+    public static final RegistryObject<Block> factory_titanium_hull = panel("factory_titanium_hull");
+    public static final RegistryObject<Block> factory_advanced_hull = panel("factory_advanced_hull");
+    public static final RegistryObject<Block> hadron_plating = panel("hadron_plating");
+    public static final RegistryObject<Block> hadron_plating_blue = panel("hadron_plating_blue");
+    public static final RegistryObject<Block> hadron_plating_black = panel("hadron_plating_black");
+    public static final RegistryObject<Block> hadron_plating_yellow = panel("hadron_plating_yellow");
+    public static final RegistryObject<Block> hadron_plating_striped = panel("hadron_plating_striped");
+    public static final RegistryObject<Block> hadron_plating_voltz = panel("hadron_plating_voltz");
+
     public static final RegistryObject<Block> block_advanced_alloy = block("block_advanced_alloy", HbmTab.BLOCKS,
             p -> p.requiresCorrectToolForDrops().strength(5.0F, 10.0F).sound(SoundType.METAL))
             .transform(Presets.cubeAll()).loot(Loot.self()).tag(BlockTag.PICKAXE);

@@ -98,10 +98,10 @@ public final class GenericRecipeTableGameTests {
 
     static {
         // one port-only row (ass.bobbleclawd) more than 1.7 in every mode
-        EXPECTED_COUNTS.put("assembly_machine.noex_no528", 636);
-        EXPECTED_COUNTS.put("assembly_machine.ex_no528", 636);
-        EXPECTED_COUNTS.put("assembly_machine.noex_528", 626);
-        EXPECTED_COUNTS.put("assembly_machine.ex_528", 626);
+        EXPECTED_COUNTS.put("assembly_machine.noex_no528", 637);
+        EXPECTED_COUNTS.put("assembly_machine.ex_no528", 637);
+        EXPECTED_COUNTS.put("assembly_machine.noex_528", 627);
+        EXPECTED_COUNTS.put("assembly_machine.ex_528", 627);
         EXPECTED_COUNTS.put("blast_furnace.noex_no528", 18);
         EXPECTED_COUNTS.put("blast_furnace.ex_no528", 18);
         EXPECTED_COUNTS.put("blast_furnace.noex_528", 18);

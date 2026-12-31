@@ -131,6 +131,10 @@ public final class ItemRecipeTableGameTests {
         });
         for (var table : tables.entrySet()) {
             List<String> lines = table.getValue().get();
+            // The baseline digest covers the original 257 rows. ExtendedDecorGameTests checks the extra dies.
+            if (table.getKey().equals("anvil_construction")) {
+                lines = lines.stream().filter(line -> !line.contains(" in=hbm:stamp_schrabidium_flatx1,")).toList();
+            }
             String got = lines.size() + " " + sha256(lines);
             String sample = SAMPLES.get(table.getKey());
             if (!got.equals(EXPECTED.get(table.getKey())) || sample != null && !lines.contains(sample)) {
@@ -212,12 +216,12 @@ public final class ItemRecipeTableGameTests {
             rebuild(annihilator);
         }
         helper.assertTrue(solderDefault == 27 && solder528 == 14, "soldering rows default/528: " + solderDefault + "/" + solder528);
-        helper.assertTrue(anvilDefault == 257 && anvil528 == 252 && analog, "anvil construction rows default/528+expensive: "
+        helper.assertTrue(anvilDefault == 260 && anvil528 == 255 && analog, "anvil construction rows default/528+expensive: "
                 + anvilDefault + "/" + anvil528 + ", analog assembly machine " + analog);
         helper.assertTrue(annihilatorDefault == 0 && annihilator528 == 16, "annihilator keys default/528: "
                 + annihilatorDefault + "/" + annihilator528);
         helper.assertTrue(SolderingRecipes.recipes.size() == 27
-                && AnvilRecipes.getConstruction().size() == 257, "default rows not restored");
+                && AnvilRecipes.getConstruction().size() == 260, "default rows not restored");
         helper.succeed();
     }
 

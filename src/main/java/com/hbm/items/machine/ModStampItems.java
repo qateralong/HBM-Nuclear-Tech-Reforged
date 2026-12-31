@@ -17,7 +17,7 @@ import java.util.function.UnaryOperator;
 /**
  * The press stamps (dies). Hand-registered (kept out of the generated {@link com.hbm.items.ModItems})
  * because they need a {@link ItemStamp} subclass carrying a {@link StampType}. Durability mirrors the
- * 1.12.2 originals (stone 32 -> obsidian 512; desh/casing stamps are unbreakable). All live in the
+ * 1.12.2 originals (stone 32 -> obsidian 512 -> schrabidium 4096; desh/casing stamps are unbreakable). All live in the
  * CONTROL creative tab, matching the old {@code controlTab}.
  */
 public final class ModStampItems {
@@ -69,6 +69,14 @@ public final class ModStampItems {
     public static final RegistryObject<Item> stamp_obsidian_wire = stamp("stamp_obsidian_wire", 512, StampType.WIRE)
             .transform(Presets.sprite());
     public static final RegistryObject<Item> stamp_obsidian_circuit = stamp("stamp_obsidian_circuit", 512, StampType.CIRCUIT)
+            .transform(Presets.sprite());
+    public static final RegistryObject<Item> stamp_schrabidium_flat = stamp("stamp_schrabidium_flat", 4096, StampType.FLAT)
+            .transform(Presets.sprite());
+    public static final RegistryObject<Item> stamp_schrabidium_plate = stamp("stamp_schrabidium_plate", 4096, StampType.PLATE)
+            .transform(Presets.sprite());
+    public static final RegistryObject<Item> stamp_schrabidium_wire = stamp("stamp_schrabidium_wire", 4096, StampType.WIRE)
+            .transform(Presets.sprite());
+    public static final RegistryObject<Item> stamp_schrabidium_circuit = stamp("stamp_schrabidium_circuit", 4096, StampType.CIRCUIT)
             .transform(Presets.sprite());
     // desh (unbreakable)
     public static final RegistryObject<Item> stamp_desh_flat = stamp("stamp_desh_flat", 0, StampType.FLAT)

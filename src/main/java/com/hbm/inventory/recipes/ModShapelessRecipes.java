@@ -34,6 +34,13 @@ public final class ModShapelessRecipes {
         }
         declared = true;
 
+        String panel = "hbm:hadron_plating";
+        shapeless(NS, "hadron_plating_blue", panel + "_blue", panel, TagIds.dyes_blue);
+        shapeless(NS, "hadron_plating_black", panel + "_black", panel, TagIds.dyes_black);
+        shapeless(NS, "hadron_plating_yellow", panel + "_yellow", panel, TagIds.dyes_yellow);
+        shapeless(NS, "hadron_plating_striped", panel + "_striped", panel, TagIds.dyes_black, TagIds.dyes_yellow);
+        shapeless(NS, "hadron_plating_voltz", panel + "_voltz", panel, TagIds.dyes_red);
+        shapeless(NS, "hadron_plating_glass", ItemIds.hadron_plating_glass, panel, TagIds.glass_blocks);
         shapeless0();
         shapeless1();
         shapeless2();

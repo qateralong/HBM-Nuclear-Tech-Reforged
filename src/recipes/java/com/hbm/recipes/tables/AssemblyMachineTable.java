@@ -282,6 +282,12 @@ public final class AssemblyMachineTable extends GenericTableSource<GenericRecipe
                 .inputItems(PU.dust().count(1)).setGroup(autoCyclotron, this));
 
         // bunker blocks
+        this.register(new GenericRecipe("ass.factoryadvancedhull").setup(50, 100)
+                .outputItems(new ItemStack(ModBlocks.factory_advanced_hull.get().asItem()))
+                .inputItems(new ComparableStack(ModItems.ingot_advanced_alloy.get(), 4),
+                        new ComparableStack(ModItems.plate_advanced_alloy.get(), 4),
+                        new ComparableStack(ModItems.ingot_polymer.get(), 2),
+                        new ComparableStack(ModItems.wire_advancedalloy.get(), 6)));
         this.register(new GenericRecipe("ass.cmbtile").setup(100, 100).outputItems(new ItemStack(ModBlocks.cmb_brick.get().asItem(), 8))
                 .inputItems(new TagStack(ANY_CONCRETE).count(4), CMB.plate().count(4)));
         this.register(new GenericRecipe("ass.cmbbrick").setup(100, 100).outputItems(new ItemStack(ModHazardBlocks.cmb_brick_reinforced.get().asItem(), 8))

@@ -61,6 +61,10 @@ public final class MaterialDistributionTable extends RecipeSource<Row> {
         registerEntry(ModStampItems.stamp_iron_flat.get(),      MAT_IRON,           q(INGOT, 3));
         registerEntry(ModStampItems.stamp_steel_flat.get(),     MAT_STEEL,          q(INGOT, 3));
         registerEntry(ModStampItems.stamp_titanium_flat.get(),  MAT_TITANIUM,       q(INGOT, 3));
+        registerEntry(ModStampItems.stamp_schrabidium_flat.get(), MAT_SCHRABIDIUM, q(INGOT, 3));
+        registerEntry(ModStampItems.stamp_schrabidium_plate.get(), MAT_SCHRABIDIUM, q(INGOT, 3));
+        registerEntry(ModStampItems.stamp_schrabidium_wire.get(), MAT_SCHRABIDIUM, q(INGOT, 3));
+        registerEntry(ModStampItems.stamp_schrabidium_circuit.get(), MAT_SCHRABIDIUM, q(INGOT, 3));
         registerEntry(ModStampItems.stamp_obsidian_flat.get(),  MAT_OBSIDIAN,       q(INGOT, 3));
         registerEntry(ModItems.pipes_steel.get(),               MAT_STEEL,          q(BLOCK, 3));
 

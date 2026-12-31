@@ -130,6 +130,10 @@ public final class ModItems {
     public static final RegistryObject<Item> stick_semtex = item("stick_semtex", HbmTab.WEAPONS).transform(Presets.sprite());
     public static final RegistryObject<Item> stick_c4 = item("stick_c4", HbmTab.WEAPONS).transform(Presets.sprite());
     // Extended Edition material chain. Keep the legacy wire model ID.
+    public static final RegistryObject<Item> factory_core_titanium = item("factory_core_titanium",
+            HbmTab.MATERIALS, p -> p.stacksTo(1)).transform(Presets.sprite());
+    public static final RegistryObject<Item> factory_core_advanced = item("factory_core_advanced",
+            HbmTab.MATERIALS, p -> p.stacksTo(1)).transform(Presets.sprite());
     public static final RegistryObject<Item> ingot_advanced_alloy = item("ingot_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
     public static final RegistryObject<Item> plate_advanced_alloy = item("plate_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());
     public static final RegistryObject<Item> powder_advanced_alloy = item("powder_advanced_alloy", HbmTab.MATERIALS).transform(Presets.sprite());

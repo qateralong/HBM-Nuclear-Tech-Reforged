@@ -566,6 +566,12 @@ public final class AnvilConstructionTable extends RecipeSource<ConstructionRow> 
         add(new AnvilConstructionRecipe(new ComparableStack(ModStampItems.stamp_obsidian_flat.get(), 1),new AnvilOutput(new ItemStack(ModStampItems.stamp_obsidian_wire.get()))).setTier(2));
         add(new AnvilConstructionRecipe(new ComparableStack(ModStampItems.stamp_obsidian_flat.get(), 1),new AnvilOutput(new ItemStack(ModStampItems.stamp_obsidian_circuit.get()))).setTier(2));
 
+        for (var output : java.util.List.of(ModStampItems.stamp_schrabidium_plate,
+                ModStampItems.stamp_schrabidium_wire, ModStampItems.stamp_schrabidium_circuit)) {
+            add(new AnvilConstructionRecipe(new ComparableStack(ModStampItems.stamp_schrabidium_flat.get(), 1),
+                    new AnvilOutput(new ItemStack(output.get()))).setTier(3));
+        }
+
         add(new AnvilConstructionRecipe(new ComparableStack(ModStampItems.stamp_desh_flat.get(), 1),new AnvilOutput(new ItemStack(ModStampItems.stamp_desh_plate.get()))).setTier(3));
         add(new AnvilConstructionRecipe(new ComparableStack(ModStampItems.stamp_desh_flat.get(), 1),new AnvilOutput(new ItemStack(ModStampItems.stamp_desh_wire.get()))).setTier(3));
         add(new AnvilConstructionRecipe(new ComparableStack(ModStampItems.stamp_desh_flat.get(), 1),new AnvilOutput(new ItemStack(ModStampItems.stamp_desh_circuit.get()))).setTier(3));

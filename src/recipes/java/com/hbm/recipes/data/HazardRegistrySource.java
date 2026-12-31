@@ -472,6 +472,8 @@ public final class HazardRegistrySource {
         frame("ra226").rad(ra226).nugget("nugget_ra226").billet("billet_ra226").ingot("ingot_ra226").dust("powder_ra226").block("block_ra226");
         frame(null).rad(u).ore("ore_meteor_uranium");
         frame(null).rad(th232).ore("ore_meteor_thorium");
+        frame(null).rad(sa326 * 3F).blinding(50F).ingot("stamp_schrabidium_flat", "stamp_schrabidium_plate",
+                "stamp_schrabidium_wire", "stamp_schrabidium_circuit");
         frame("neoveline").rad(20_000F).hot(15F).blinding(50F).hydro(4F)
                 .nugget("nugget_radspice").ingot("ingot_radspice").dust("powder_radspice")
                 .dustSmall("powder_radspice_tiny").block("block_radspice");

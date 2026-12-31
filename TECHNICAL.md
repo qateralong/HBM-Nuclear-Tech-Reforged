@@ -1,11 +1,11 @@
-# HBM’s Nuclear Tech: Reforged · v0.1.1
+# HBM’s Nuclear Tech: Reforged · v0.2.0
 
 ## Установка
 
 Используйте Java 21, Minecraft 1.21.1 и NeoForge 21.1.248. В папку `mods` клиента и сервера положите два файла.
 
 - [Golem Core для NeoForge 1.21.1](https://github.com/Warfactory-Official/Golem-Core/releases/download/v1.0.9/golemcore-neoforge-1.0.9%2B1.21.1.jar) версии 1.0.9, без суффикса `-dev`.
-- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.1.1).
+- [HBM’s Nuclear Tech: Reforged](https://github.com/qateralong/HBM-Nuclear-Tech-Reforged/releases/tag/v0.2.0).
 
 Порт и Continuum используют один идентификатор `hbm`. В одном профиле оставьте только один из них. Для проверки создайте новый мир. Перенос сохранений из 1.12.2 не реализован.
 
@@ -15,7 +15,7 @@
 
 ```bash
 git clone --depth 1 --branch v1.0.9 https://github.com/Warfactory-Official/Golem-Core.git
-git clone --depth 1 --branch v0.1.1 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
+git clone --depth 1 --branch v0.2.0 https://github.com/qateralong/HBM-Nuclear-Tech-Reforged.git
 cd HBM-Nuclear-Tech-Reforged
 bash build-1.21.1.sh
 ```
@@ -106,6 +106,14 @@ bash build-1.21.1.sh
 
 В списке выбора руды 55 позиций. Десять руд Extended сохраняют относительные веса из `Meteorite.getRandomOre`. Железо, редкоземельная руда и кобальт из Continuum получили по одной позиции. Прежние рецепты метеоритной меди и алюминия сохранены. Для серы применяется стандартная механика удачи порта.
 
+## v0.2.0
+
+В `ModBlocks` зарегистрированы шесть вариантов `hadron_plating` и корпуса `factory_titanium_hull`, `factory_advanced_hull`. Плиты и ступени для этих восьми блоков добавлены в Reforged. Каждая пара использует текстуру своего полного блока. Для окна используется существующий блок `hadron_plating_glass`. Обшивка не запускает ускоритель.
+
+Рецепт `ass.factoryadvancedhull` расходует четыре слитка, четыре пластины и шесть проводов из продвинутого сплава, а также два слитка полимера. Время сборки составляет 50 тиков при 100 HE/тик. Кластеры `factory_core_titanium` и `factory_core_advanced` предназначены для будущих фабрик. При их изготовлении заряд четырёх батарей теряется. Используйте пустые батареи.
+
+Штампы `stamp_schrabidium_*` используют `ItemStamp` и общие рецепты пресса. Профилирование заготовки выполняется на наковальне уровня 3. Все четыре штампа соответствуют трём слиткам шрабидия в таблице материалов. Они радиоактивны и вызывают ослепление. Альтернативный рецепт плоского штампа из деша использует шрабидиевую заготовку, четыре пластины деша и четыре усиленных кирпича CMB.
+
 ### Серверные тесты
 
 В каталоге проекта выполните команды ниже. Сценарий запускает тестовый мир в `versions/1.21.1-neoforge/runs/gametest` и пересоздаёт его при каждом запуске. Для генерации данных и серверных тестов клиентские ресурсы не нужны.
@@ -118,7 +126,7 @@ if [[ ! -e "$moddev/minecraft_assets.properties" ]]; then
 fi
 bash build-1.21.1.sh --no-parallel :1.21.1-neoforge:runGameTestServer \
     -x :1.21.1-neoforge:downloadAssets \
-    '-Pgametest.filter=.*(reforged_.*|difurnace_recipes|press_casing|recipe_generic_counts|assembly_factory_.*|chemical_factory_.*|arc_welder_.*|shredder_.*|hooks_battery_socket_sc_discharge|gapsa_battery_sc|hazard_registry_17|ore_vein_.*|ore_targets|ore_depth_deposit|ore_counts|ore_smoldering|ore_deepslate_twin|wg_meteor_charms)'
+    '-Pgametest.filter=.*(reforged_.*|difurnace_recipes|press_casing|recipe_generic_counts|assembly_factory_.*|chemical_factory_.*|arc_welder_.*|shredder_.*|hooks_battery_socket_sc_discharge|gapsa_battery_sc|hazard_registry_17|ore_vein_.*|ore_targets|ore_depth_deposit|ore_counts|ore_smoldering|ore_deepslate_twin|wg_meteor_charms|recipe_table_item_tables_config_rows|material_colored_stair_ids_and_textures|material_identity_and_smelting)'
 ```
 
 Тесты `reforged_alloy_storage`, `reforged_blade_cycle` и `reforged_shredder_upgrade` проверяют упаковку слитков и крафт катушки, последний цикл лезвий и повторный запуск после ремонта, а также оба рецепта улучшения.

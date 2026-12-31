@@ -37,6 +37,7 @@ public final class ModShapedRecipes {
         }
         declared = true;
 
+        industrialPanels();
         portableBatteries();
         shaped0();
         shaped1();
@@ -47,6 +48,31 @@ public final class ModShapedRecipes {
         shaped6();
         shaped7();
         shaped8();
+    }
+
+    private static void industrialPanels() {
+        shaped(NS, "hadron_plating_cast", "hbm:hadron_plating", 3, rows("PP", "PP"), "P", TagIds.plates_cast_steel);
+        shaped(NS, "hadron_plating_welded", "hbm:hadron_plating", 12, rows("PP", "PP"), "P", TagIds.plates_welded_steel);
+        shaped(NS, "factory_titanium_hull", "hbm:factory_titanium_hull", rows("PIP", "I I", "PIP"),
+                "P", TagIds.plates_titanium, "I", TagIds.ingots_titanium);
+        shaped(NS, "factory_core_titanium", "hbm:factory_core_titanium", rows("BRB", "RHR", "BRB"),
+                "B", "hbm:battery_generic", "R", "minecraft:redstone_block", "H", "hbm:factory_titanium_hull");
+        shaped(NS, "factory_core_advanced", "hbm:factory_core_advanced", rows("BLB", "SHS", "BLB"),
+                "B", "hbm:battery_advanced", "L", "hbm:block_lead", "S", "hbm:block_sulfur", "H", "hbm:factory_advanced_hull");
+        shaped(NS, "factory_core_advanced_rotated", "hbm:factory_core_advanced", rows("BSB", "LHL", "BSB"),
+                "B", "hbm:battery_advanced", "L", "hbm:block_lead", "S", "hbm:block_sulfur", "H", "hbm:factory_advanced_hull");
+        for (String id : new String[] {"hadron_plating", "hadron_plating_blue", "hadron_plating_black",
+                "hadron_plating_yellow", "hadron_plating_striped", "hadron_plating_voltz",
+                "factory_titanium_hull", "factory_advanced_hull"}) {
+            String panel = "hbm:" + id;
+            shaped(NS, id + "_slab", panel + "_slab", 6, rows("PPP"), "P", panel);
+            shaped(NS, id + "_stairs", panel + "_stairs", 4, rows("P  ", "PP ", "PPP"), "P", panel);
+            shaped(NS, id + "_from_slabs", panel, rows("S", "S"), "S", panel + "_slab");
+        }
+        shaped(NS, "stamp_schrabidium_flat", "hbm:stamp_schrabidium_flat", rows(" R ", "III", "SSS"),
+                "R", TagIds.dusts_redstone, "I", VanillaIds.brick, "S", TagIds.ingots_schrabidium);
+        shaped(NS, "stamp_desh_flat_extended", ItemIds.stamp_desh_flat, rows("RIR", "ISI", "RIR"),
+                "R", ItemIds.cmb_brick_reinforced, "I", ItemIds.plate_desh, "S", "hbm:stamp_schrabidium_flat");
     }
 
     private static void portableBatteries() {
